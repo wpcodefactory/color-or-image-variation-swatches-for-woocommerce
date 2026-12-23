@@ -12,3 +12,5 @@ package.json
 package-lock.json
 readme.md
 git-tag.sh
+.gitattributes
+build.mjs

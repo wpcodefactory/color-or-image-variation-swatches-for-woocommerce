@@ -26,6 +26,14 @@ if ( ! class_exists( 'Alg_WC_CIVS_Blocks' ) ) {
 		protected $frontend;
 
 		/**
+		 * Number of button groups on the page.
+		 *
+		 * @var   int
+		 * @since 2.0.0
+		 */
+		protected $groups = 0;
+
+		/**
 		 * Constructor.
 		 *
 		 * @version 2.0.0
@@ -71,7 +79,7 @@ if ( ! class_exists( 'Alg_WC_CIVS_Blocks' ) ) {
 			$items    = $context['woocommerce/selectableItems']['items'];
 			$prefix   = 'attribute_';
 			$css      = '';
-			$group    = wp_unique_id( 'alg-wc-civs-block-' );
+			$group    = 'alg-wc-civs-block-' . ( ++$this->groups );
 			$by_value = array();
 			$first_id = (string) $items[0]['id'];
 
@@ -111,7 +119,7 @@ if ( ! class_exists( 'Alg_WC_CIVS_Blocks' ) ) {
 				$css   .= $button . '{' . str_replace( array( '<', '{', '}' ), '', $visual['style'] ) . ';background-size:cover;background-position:center;' .
 					'width:' . $size . 'px;min-width:' . $size . 'px;height:' . $size . 'px;padding:0;' .
 					'border-radius:' . ( 'circle' === $shape ? '50%' : ( 'rounded' === $shape ? '6px' : '0' ) ) . '}' .
-					$button . '[aria-checked="true"]{outline:2px solid currentColor;outline-offset:2px}' .
+					$button . '[aria-checked="true"]{box-shadow:0 0 0 2px #fff,0 0 0 4px #1e1e1e}' .
 					$button . '>*{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}';
 				if ( $this->frontend->is_on( Alg_WC_CIVS_Settings_General::OPTION_TOOLTIP ) ) {
 					$css .= $button . '{position:relative}' . $button . ':hover::after,' . $button . ':focus-visible::after{content:attr(aria-label);' . $this->get_tooltip_css() . '}';

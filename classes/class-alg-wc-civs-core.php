@@ -78,7 +78,7 @@ if ( ! class_exists( 'Alg_WC_CIVS_Core' ) ) {
 			if ( true === filter_var( get_option( Alg_WC_CIVS_Settings_General::OPTION_ENABLE_PLUGIN, true ), FILTER_VALIDATE_BOOLEAN ) ) {
 				if ( ! is_admin() ) {
 					$this->init_frontend();
-				} elseif ( wp_doing_ajax() && 'yes' !== get_option( Alg_WC_CIVS_Settings_General::OPTION_SCRIPTS_ON_PRODUCT_PAGE, 'yes' ) ) {
+				} elseif ( defined( 'DOING_AJAX' ) && DOING_AJAX && 'yes' !== get_option( Alg_WC_CIVS_Settings_General::OPTION_SCRIPTS_ON_PRODUCT_PAGE, 'yes' ) ) {
 					// Quick view popups that load the product form through admin-ajax.php.
 					$this->init_frontend();
 				}
