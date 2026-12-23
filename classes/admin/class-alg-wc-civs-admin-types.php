@@ -24,14 +24,11 @@ if ( ! class_exists( 'Alg_WC_CIVS_Admin_Types' ) ) {
 			// Initializes $wc_attribute_types variable with types
 			$this->initialize_types_variable();
 			add_action( 'admin_init', array( $this, 'initialize_types_variable' ) );
-
-			// Adds new type attributes for WooCommerce variations
-			add_filter( 'product_attributes_type_selector', array( $this, 'add_wc_attribute_types' ) );
 		}
 
 		function init() {
 			// Adds attribute values on product attribute tab
-			add_action( 'woocommerce_product_option_terms', array( $this, 'add_attribute_values_on_tabs' ), 10, 2 );
+			add_action( 'woocommerce_product_option_terms', array( $this, 'add_attribute_values_on_tabs' ), 10, 3 );
 
 			// CMB 2
 			add_action( 'cmb2_admin_init', array( $this, 'cmb2_admin_init' ) );
@@ -47,50 +44,68 @@ if ( ! class_exists( 'Alg_WC_CIVS_Admin_Types' ) ) {
 		/**
 		 * Adds attribute values on product attribute tab.
 		 *
-		 * @version 1.2.3
+		 * @version 2.0.0
 		 * @since   1.0.0
 		 *
-		 * @see   woocommerce/includes/admin/meta-boxes/views/html-product-attribute.php
+		 * @see   woocommerce/includes/admin/meta-boxes/views/html-product-attribute-inner.php
 		 *
-		 * @param $attribute_taxonomy
-		 * @param $i
+		 * @param object                    $attribute_taxonomy Attribute taxonomy.
+		 * @param int                       $i                  Row number.
+		 * @param WC_Product_Attribute|null $attribute          The attribute being shown.
 		 */
-		public function add_attribute_values_on_tabs( $attribute_taxonomy, $i ) {
+		public function add_attribute_values_on_tabs( $attribute_taxonomy, $i, $attribute = null ) {
 			if ( ! array_key_exists( $attribute_taxonomy->attribute_type, $this->wc_attribute_types ) ) {
 				return;
 			}
 
+			// "Save attributes" runs over AJAX without a global post, so the values come from the attribute itself.
 			$tax_name = wc_attribute_taxonomy_name( $attribute_taxonomy->attribute_name );
-			global $thepostid;
-			$product_id = ! empty( $thepostid ) ? $thepostid : false;
-			if ( empty( $product_id ) && isset( $_REQUEST['woocommerce_meta_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_REQUEST['woocommerce_meta_nonce'] ) ), 'woocommerce_save_data' ) ) {
-				$product_id = isset( $_REQUEST['post_id'] ) ? absint( wp_unslash( $_REQUEST['post_id'] ) ) : $product_id;
-				$product_id = empty( $product_id ) && isset( $_REQUEST['post'] ) ? absint( wp_unslash( $_REQUEST['post'] ) ) : $product_id;
+			$selected = array();
+			if ( $attribute instanceof WC_Product_Attribute ) {
+				$selected = array_map( 'absint', $attribute->get_options() );
+			} else {
+				global $thepostid;
+				if ( ! empty( $thepostid ) ) {
+					$selected = wc_get_product_terms( $thepostid, $tax_name, array( 'fields' => 'ids' ) );
+				}
 			}
-			if ( ! empty( $product_id ) ) {
-				$options = wc_get_product_terms( $product_id, 'pa_' . $attribute_taxonomy->attribute_name, array( 'fields' => 'ids' ) );
-			}
-			?>
-            <select multiple="multiple" data-placeholder="<?php esc_attr_e( 'Select terms', 'color-or-image-variation-swatches-for-woocommerce' ); ?>" class="multiselect attribute_values wc-enhanced-select" name="attribute_values[<?php echo esc_attr( $i ); ?>][]">
-				<?php
-				$args      = array(
+
+			// WooCommerce 8.8 and later search the values as you type, so only the selected ones are printed.
+			$is_search = version_compare( WC_VERSION, '8.8', '>=' );
+			$orderby   = ! empty( $attribute_taxonomy->attribute_orderby ) ? $attribute_taxonomy->attribute_orderby : 'name';
+			$terms     = array();
+			if ( ! $is_search || $selected ) {
+				$args = array(
+					'taxonomy'   => $tax_name,
 					'orderby'    => 'name',
 					'hide_empty' => 0,
-					'taxonomy'   => $tax_name,
 				);
-				$all_terms = get_terms( $args );
-				if ( $all_terms ) {
-					foreach ( $all_terms as $term ) {
-						$options = ! empty( $options ) ? $options : array();
-						echo '<option value="' . esc_attr( $term->term_id ) . '"' . esc_attr( wc_selected( $term->term_id, $options ) ) . '>' . esc_attr( $term->name ) . '</option>';
-					}
+				if ( $is_search ) {
+					$args['include'] = $selected;
 				}
-				?>
-            </select>
-            <button class="button plus select_all_attributes"><?php esc_html_e( 'Select all', 'color-or-image-variation-swatches-for-woocommerce' ); ?></button>
-            <button class="button minus select_no_attributes"><?php esc_html_e( 'Select none', 'color-or-image-variation-swatches-for-woocommerce' ); ?></button>
-            <button class="button fr plus add_new_attribute"><?php esc_html_e( 'Add new', 'color-or-image-variation-swatches-for-woocommerce' ); ?></button>
-
+				$terms = get_terms( $args );
+				$terms = is_wp_error( $terms ) ? array() : $terms;
+			}
+			?>
+			<select multiple="multiple"
+				<?php if ( $is_search ) : ?>
+				data-minimum_input_length="0"
+				data-limit="<?php echo esc_attr( absint( apply_filters( 'woocommerce_admin_terms_metabox_datalimit', 50 ) ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce hook. ?>"
+				data-return_id="id"
+				data-orderby="<?php echo esc_attr( $orderby ); ?>"
+				data-taxonomy="<?php echo esc_attr( $tax_name ); ?>"
+				data-is-visual-attribute="no"
+				<?php endif; ?>
+				data-placeholder="<?php esc_attr_e( 'Select values', 'color-or-image-variation-swatches-for-woocommerce' ); ?>"
+				class="multiselect attribute_values <?php echo $is_search ? 'wc-taxonomy-term-search' : 'wc-enhanced-select'; ?>"
+				name="attribute_values[<?php echo esc_attr( $i ); ?>][]">
+				<?php foreach ( $terms as $term ) : ?>
+					<option value="<?php echo esc_attr( $term->term_id ); ?>" <?php selected( in_array( (int) $term->term_id, $selected, true ) ); ?>><?php echo esc_html( apply_filters( 'woocommerce_product_attribute_term_name', $term->name, $term ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce hook. ?></option>
+				<?php endforeach; ?>
+			</select>
+			<button class="button plus select_all_attributes"><?php esc_html_e( 'Select all', 'color-or-image-variation-swatches-for-woocommerce' ); ?></button>
+			<button class="button minus select_no_attributes"><?php esc_html_e( 'Select none', 'color-or-image-variation-swatches-for-woocommerce' ); ?></button>
+			<button class="button fr plus add_new_attribute" data-is-visual-attribute="no"><?php esc_html_e( 'Create value', 'color-or-image-variation-swatches-for-woocommerce' ); ?></button>
 			<?php
 		}
 
@@ -339,6 +354,8 @@ if ( ! class_exists( 'Alg_WC_CIVS_Admin_Types' ) ) {
 				),
 				'on_front'     => false,
 			) );
+
+			do_action( 'alg_wc_civs_color_fields', $cmb_term, $prefix );
 		}
 
 		/**

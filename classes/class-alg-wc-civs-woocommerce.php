@@ -50,6 +50,9 @@ if ( ! class_exists( 'Alg_WC_CIVS_WooCommerce' ) ) {
 		 * @return bool|mixed
 		 */
 		public function get_attribute_taxonomy_by_attribute( $attribute ) {
+			if ( 0 !== strpos( $attribute, 'pa_' ) ) {
+				return false; // An attribute made on the product itself.
+			}
 			$attribute       = substr( $attribute, 3 );
 			$attr_taxonomies = $this->get_attribute_taxonomies();
 			foreach ( $attr_taxonomies as $attr_tax ) {

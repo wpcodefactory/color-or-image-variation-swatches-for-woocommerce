@@ -20,6 +20,14 @@ if ( ! class_exists( 'Alg_WC_CIVS_Core' ) ) {
 		public $wc_functions;
 
 		/**
+		 * Frontend.
+		 *
+		 * @var   Alg_WC_CIVS_Frontend
+		 * @since 2.0.0
+		 */
+		public $frontend;
+
+		/**
 		 * Plugin version.
 		 *
 		 * @var   string
@@ -70,11 +78,59 @@ if ( ! class_exists( 'Alg_WC_CIVS_Core' ) ) {
 			if ( true === filter_var( get_option( Alg_WC_CIVS_Settings_General::OPTION_ENABLE_PLUGIN, true ), FILTER_VALIDATE_BOOLEAN ) ) {
 				if ( ! is_admin() ) {
 					$this->init_frontend();
+				} elseif ( wp_doing_ajax() && 'yes' !== get_option( Alg_WC_CIVS_Settings_General::OPTION_SCRIPTS_ON_PRODUCT_PAGE, 'yes' ) ) {
+					// Quick view popups that load the product form through admin-ajax.php.
+					$this->init_frontend();
 				}
 			}
 
+			// Attribute types. They are needed outside the admin too: WooCommerce turns an unknown type into "select" on REST API updates.
+			add_filter( 'product_attributes_type_selector', array( $this, 'add_attribute_types' ) );
+
 			// HPOS compatibility.
 			add_action( 'before_woocommerce_init', array( $this, 'declare_hpos_compatibility' ) );
+		}
+
+		/**
+		 * Adds the attribute types.
+		 *
+		 * @version 2.0.0
+		 * @since   2.0.0
+		 *
+		 * @param array $types Attribute types.
+		 *
+		 * @return array
+		 */
+		public function add_attribute_types( $types ) {
+			return $this->get_admin()->add_wc_attribute_types( $types );
+		}
+
+		/**
+		 * Starts new shops with the full look. Shops that update keep the look they have.
+		 *
+		 * @version 2.0.0
+		 * @since   2.0.0
+		 */
+		protected function maybe_set_new_install_options() {
+			if ( '' !== get_option( 'alg_wc_civs_version', '' ) || false !== get_option( Alg_WC_CIVS_Settings_General::OPTION_ENABLE_PLUGIN ) ) {
+				return;
+			}
+			// A shop that already has swatches is not new, even if no version was saved.
+			foreach ( wc_get_attribute_taxonomies() as $attribute ) {
+				if ( 0 === strpos( $attribute->attribute_type, 'alg_wc_civs_' ) ) {
+					return;
+				}
+			}
+			$options = array(
+				Alg_WC_CIVS_Settings_General::OPTION_TOOLTIP,
+				Alg_WC_CIVS_Settings_General::OPTION_SELECTED_NAME,
+				Alg_WC_CIVS_Settings_General::OPTION_FULL_COLOR,
+				Alg_WC_CIVS_Settings_General::OPTION_AUTO_LABELS,
+				Alg_WC_CIVS_Settings_General::OPTION_BLOCK_FORM,
+			);
+			foreach ( $options as $option ) {
+				add_option( $option, 'yes' );
+			}
 		}
 
 		/**
@@ -98,7 +154,8 @@ if ( ! class_exists( 'Alg_WC_CIVS_Core' ) ) {
 		 * @since   1.0.0
 		 */
 		protected function init_frontend() {
-			new Alg_WC_CIVS_Frontend();
+			$this->frontend = new Alg_WC_CIVS_Frontend();
+			new Alg_WC_CIVS_Blocks( $this->frontend );
 		}
 
 		/**
@@ -134,11 +191,8 @@ if ( ! class_exists( 'Alg_WC_CIVS_Core' ) ) {
 			// Creates action links on plugins page
 			add_filter( 'plugin_action_links_' . ALG_WC_CIVS_BASENAME, array( $this, 'action_links' ) );
 
-			// Move WC Settings tab to WPFactory menu.
-			add_action( 'init', array( $this, 'move_wc_settings_tab_to_wpfactory_menu' ) );
-
-			// Create custom settings fields
-			$this->create_custom_settings_fields();
+			// New shops
+			$this->maybe_set_new_install_options();
 
 			// Admin setting options inside WooCommerce
 			new Alg_WC_CIVS_Settings_General();

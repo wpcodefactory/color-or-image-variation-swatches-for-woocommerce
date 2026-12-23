@@ -26,6 +26,21 @@ if ( ! is_plugin_active( 'woocommerce/woocommerce.php' ) ) {
 	return;
 }
 
+// The Pro version brings its own copy of this file, so the free plugin stays idle when Pro is active.
+if (
+	is_plugin_active( 'color-or-image-variation-swatches-for-woocommerce-pro/color-or-image-variation-swatches-for-woocommerce-pro.php' ) &&
+	'color-or-image-variation-swatches-for-woocommerce' === dirname( plugin_basename( __FILE__ ) )
+) {
+	add_filter(
+		'plugin_action_links_' . plugin_basename( __FILE__ ),
+		function ( $links ) {
+			$links[] = esc_html__( 'Not needed, the Pro version is active', 'color-or-image-variation-swatches-for-woocommerce' );
+			return $links;
+		}
+	);
+	return;
+}
+
 require_once plugin_dir_path( __FILE__ ) . 'vendor/autoload.php';
 
 // Autoloader without namespace

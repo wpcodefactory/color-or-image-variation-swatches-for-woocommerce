@@ -18,8 +18,13 @@ if ( ! class_exists( 'Alg_WC_CIVS_Settings_General' ) ) {
 		const OPTION_ENABLE_PLUGIN = 'alg_wc_civs_enable';
 		const OPTION_METABOX_PRO = 'alg_wc_civs_cmb_pro';
 		const OPTION_SCRIPTS_ON_PRODUCT_PAGE = 'alg_wc_civs_scripts_on_product_page';
-
-		protected $pro_version_url = 'https://coder.fm/item/color-or-image-variation-swatches-for-woocommerce/';
+		const OPTION_SHAPE = 'alg_wc_civs_shape';
+		const OPTION_SIZE = 'alg_wc_civs_size';
+		const OPTION_FULL_COLOR = 'alg_wc_civs_full_color';
+		const OPTION_TOOLTIP = 'alg_wc_civs_tooltip';
+		const OPTION_SELECTED_NAME = 'alg_wc_civs_selected_name';
+		const OPTION_AUTO_LABELS = 'alg_wc_civs_auto_labels';
+		const OPTION_BLOCK_FORM = 'alg_wc_civs_block_form';
 
 		/**
 		 * Constructor.
@@ -48,41 +53,6 @@ if ( ! class_exists( 'Alg_WC_CIVS_Settings_General' ) ) {
 					'id'    => 'alg_wc_civs_opt',
 				),
 				array(
-					'title'          => 'Pro version',
-					'enable'         => !class_exists('Alg_WC_CIVS_Pro_Core'),
-					'type'           => 'wccso_metabox',
-					'show_in_pro'    => false,
-					'accordion'      => array(
-						'title' => __( 'Take a look on some of its features:', 'color-or-image-variation-swatches-for-woocommerce' ),
-						'items' => array(
-							array(
-								'trigger' => __( 'Display only the possible term combinations, so your user does not have to guess the right ones', 'color-or-image-variation-swatches-for-woocommerce' ),
-								'img_src' => plugin_dir_url( __FILE__ ) . '../../assets/images/combination.gif',
-							),
-							array(
-								'trigger'     => __( 'Display your attributes on frontend using Select2, an enhanced version of the select element.', 'color-or-image-variation-swatches-for-woocommerce' ),
-								'description' => __( 'It works great when you have a big amount of variations', 'color-or-image-variation-swatches-for-woocommerce' ),
-								'img_src'     => plugin_dir_url( __FILE__ ) . '../../assets/images/select2.gif',
-							),
-							array(
-								'trigger' => __( 'Add attribute images of a variable product on its own gallery', 'color-or-image-variation-swatches-for-woocommerce' ),
-								'img_src' => plugin_dir_url( __FILE__ ) . '../../assets/images/images-on-gallery.gif',
-							),
-
-						),
-					),
-					'call_to_action' => array(
-						'href'  => $this->pro_version_url,
-						'label' => 'Upgrade to Pro version now',
-					),
-					'description'    => __( 'Do you like the free version of this plugin? Imagine what the Pro version can do for you!', 'color-or-image-variation-swatches-for-woocommerce' ) . '<br />' . sprintf(
-						/* translators: %1$s: URL of the Pro version. */
-						__( 'Check it out <a target="_blank" href="%1$s">here</a> or on this link: <a target="_blank" href="%1$s">%1$s</a>', 'color-or-image-variation-swatches-for-woocommerce' ),
-						esc_url( $this->pro_version_url )
-					),
-					'id'             => self::OPTION_METABOX_PRO,
-				),
-				array(
 					'title'   => __( 'Enable Plugin', 'color-or-image-variation-swatches-for-woocommerce' ),
 					'desc'    => __( 'Enable "Color or Image Variation Swatches for WooCommerce" plugin', 'color-or-image-variation-swatches-for-woocommerce' ),
 					'id'      => self::OPTION_ENABLE_PLUGIN,
@@ -103,7 +73,198 @@ if ( ! class_exists( 'Alg_WC_CIVS_Settings_General' ) ) {
 				),
 			);
 
-			return parent::get_settings( array_merge( $settings, $new_settings ) );
+			return parent::get_settings( array_merge( (array) $settings, $new_settings, $this->get_style_settings(), $this->get_place_settings() ) );
+		}
+
+		/**
+		 * Gets a row that shows what is in the Pro version. It has no id, so it is never saved.
+		 *
+		 * @version 2.0.0
+		 * @since   2.0.0
+		 *
+		 * @param string $title Title.
+		 * @param string $desc  Description.
+		 * @param string $value Text in the locked list, or empty for a switch.
+		 *
+		 * @return array
+		 */
+		protected function get_pro_row( $title, $desc, $value = '' ) {
+			return array(
+				'type'  => 'alg_wc_civs_pro_row',
+				'title' => $title,
+				'desc'  => $desc,
+				'value' => $value,
+			);
+		}
+
+		/**
+		 * Gets the settings for unavailable values.
+		 *
+		 * @version 2.0.0
+		 * @since   2.0.0
+		 *
+		 * @return array
+		 */
+		protected function get_unavailable_settings() {
+			return array(
+				$this->get_pro_row(
+					__( 'Unavailable values', 'color-or-image-variation-swatches-for-woocommerce' ),
+					__( 'Cross them out or hide them.', 'color-or-image-variation-swatches-for-woocommerce' ),
+					__( 'Fade', 'color-or-image-variation-swatches-for-woocommerce' )
+				),
+			);
+		}
+
+		/**
+		 * Gets the settings for full colors. Pro always shows full colors.
+		 *
+		 * @version 2.0.0
+		 * @since   2.0.0
+		 *
+		 * @return array
+		 */
+		protected function get_full_color_settings() {
+			return array(
+				array(
+					'title'   => __( 'Full colors', 'color-or-image-variation-swatches-for-woocommerce' ),
+					'desc'    => __( 'Show swatches in full color before they are chosen', 'color-or-image-variation-swatches-for-woocommerce' ),
+					'id'      => self::OPTION_FULL_COLOR,
+					'default' => 'no',
+					'type'    => 'checkbox',
+				),
+			);
+		}
+
+		/**
+		 * Gets the swatch style settings.
+		 *
+		 * @version 2.0.0
+		 * @since   2.0.0
+		 *
+		 * @return array
+		 */
+		protected function get_style_settings() {
+			return array_merge(
+				array(
+					array(
+						'title' => __( 'Swatch style', 'color-or-image-variation-swatches-for-woocommerce' ),
+						'type'  => 'title',
+						'id'    => 'alg_wc_civs_style_options',
+					),
+					array(
+						'title'   => __( 'Shape', 'color-or-image-variation-swatches-for-woocommerce' ),
+						'id'      => self::OPTION_SHAPE,
+						'default' => 'square',
+						'type'    => 'select',
+						'options' => array(
+							'square'  => __( 'Square', 'color-or-image-variation-swatches-for-woocommerce' ),
+							'rounded' => __( 'Rounded', 'color-or-image-variation-swatches-for-woocommerce' ),
+							'circle'  => __( 'Circle', 'color-or-image-variation-swatches-for-woocommerce' ),
+						),
+					),
+					array(
+						'title'             => __( 'Size', 'color-or-image-variation-swatches-for-woocommerce' ),
+						'desc'              => __( 'Height in pixels, from 16 to 200. The usual size is 36.', 'color-or-image-variation-swatches-for-woocommerce' ),
+						'id'                => self::OPTION_SIZE,
+						'default'           => '36',
+						'type'              => 'number',
+						'custom_attributes' => array(
+							'min'  => '16',
+							'max'  => '200',
+							'step' => '1',
+						),
+					),
+				),
+				$this->get_full_color_settings(),
+				array(
+					array(
+						'title'   => __( 'Tooltip', 'color-or-image-variation-swatches-for-woocommerce' ),
+						'desc'    => __( 'Show the name when the mouse is over a swatch', 'color-or-image-variation-swatches-for-woocommerce' ),
+						'id'      => self::OPTION_TOOLTIP,
+						'default' => 'no',
+						'type'    => 'checkbox',
+					),
+					array(
+						'title'   => __( 'Chosen name', 'color-or-image-variation-swatches-for-woocommerce' ),
+						'desc'    => __( 'Show the chosen name next to the attribute, for example "Color: Navy"', 'color-or-image-variation-swatches-for-woocommerce' ),
+						'id'      => self::OPTION_SELECTED_NAME,
+						'default' => 'no',
+						'type'    => 'checkbox',
+					),
+				),
+				$this->get_unavailable_settings(),
+				array(
+					array(
+						'type' => 'sectionend',
+						'id'   => 'alg_wc_civs_style_options',
+					),
+				)
+			);
+		}
+
+		/**
+		 * Gets the settings that are only in the Pro version, for the places section.
+		 *
+		 * @version 2.0.0
+		 * @since   2.0.0
+		 *
+		 * @return array
+		 */
+		protected function get_pro_place_settings() {
+			return array(
+				$this->get_pro_row(
+					__( 'Shop page', 'color-or-image-variation-swatches-for-woocommerce' ),
+					__( 'Show swatches under each product, and change the product picture on click', 'color-or-image-variation-swatches-for-woocommerce' )
+				),
+				$this->get_pro_row(
+					__( 'Variation pictures', 'color-or-image-variation-swatches-for-woocommerce' ),
+					__( 'Use the picture of the variation as the swatch', 'color-or-image-variation-swatches-for-woocommerce' ),
+					__( 'Never', 'color-or-image-variation-swatches-for-woocommerce' )
+				),
+			);
+		}
+
+		/**
+		 * Gets the settings for where swatches are used.
+		 *
+		 * @version 2.0.0
+		 * @since   2.0.0
+		 *
+		 * @return array
+		 */
+		protected function get_place_settings() {
+			return array_merge(
+				array(
+					array(
+						'title' => __( 'Where to use swatches', 'color-or-image-variation-swatches-for-woocommerce' ),
+						'type'  => 'title',
+						'id'    => 'alg_wc_civs_place_options',
+					),
+					array(
+						'title'    => __( 'Other dropdowns', 'color-or-image-variation-swatches-for-woocommerce' ),
+						'desc'     => __( 'Show the other variation dropdowns as labels too', 'color-or-image-variation-swatches-for-woocommerce' ),
+						'desc_tip' => __( 'For attributes with the type "Text", and for attributes added on the product itself.', 'color-or-image-variation-swatches-for-woocommerce' ),
+						'id'       => self::OPTION_AUTO_LABELS,
+						'default'  => 'no',
+						'type'     => 'checkbox',
+					),
+					array(
+						'title'    => __( 'New product form', 'color-or-image-variation-swatches-for-woocommerce' ),
+						'desc'     => __( 'Show colors and pictures in the "Add to Cart + Options" block', 'color-or-image-variation-swatches-for-woocommerce' ),
+						'desc_tip' => __( 'Only for shops that use this WooCommerce block in the product template.', 'color-or-image-variation-swatches-for-woocommerce' ),
+						'id'       => self::OPTION_BLOCK_FORM,
+						'default'  => 'no',
+						'type'     => 'checkbox',
+					),
+				),
+				$this->get_pro_place_settings(),
+				array(
+					array(
+						'type' => 'sectionend',
+						'id'   => 'alg_wc_civs_place_options',
+					),
+				)
+			);
 		}
 	}
 }
