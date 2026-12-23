@@ -7,52 +7,57 @@ Stable tag: 1.2.4
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-Provides new WooCommerce type attributes (color,label,image) for creating beautiful variations
+Show product variations as colors, pictures and labels instead of dropdowns.
 
 == Description ==
 
-**Variation Swatches for WooCommerce – Color & Image Swatches** provides new WooCommerce type attributes (color,label,image) for creating beautiful variations
+Shoppers see your variations as colors, pictures and labels, not as dropdown lists. You set the look once per attribute, and every product that uses it follows.
 
-**Check some of its features:**
+**What you get:**
 
-* Create a new type attribute for handling **colors**
-* Create a new type attribute for handling **labels**
-* Create a new type attribute for handling **images**
+* Three attribute types: **Color**, **Image** and **Label**
+* Square, rounded or round swatches, in the size you want
+* The name in a tooltip, and the chosen name next to the attribute
+* Other dropdowns as labels too, also for attributes added on the product itself
+* Colors and pictures in WooCommerce's new "Add to Cart + Options" block
+* Works with the keyboard and with screen readers
 
-= Getting Started =
-Once you install and enable the plugin, three new options will be available at **Product > Attributes > Types** :
+= Getting started =
 
-* Color
-* Image
-* Label
+1. Go to **Products > Attributes** and edit an attribute, for example Color.
+2. Set its type to Color, Image or Label, and save.
+3. Open "Configure terms" and choose a color, picture or label for each value.
 
-Please take a look at the screenshots to understand it better
+= Pro version =
+
+[Variation Swatches Pro](https://wpfactory.com/item/color-or-image-variation-swatches-for-woocommerce/) adds:
+
+* Swatches on the shop page, with the product picture changing on click
+* Pictures of your variations as swatches
+* Two colors in one swatch
+* Unavailable values crossed out or hidden
+* Attribute pictures in the product gallery
+* A dropdown with a search field for long lists
 
 == Frequently Asked Questions ==
 
-= What does this plugin do? =
-It creates new WooCommerce type attributes (color, label and image). They are located in Products > Attributes > Type.
-With these attributes you can turn your native WooCommerce variations into something more beautiful and appealing.
+= Will the look of my shop change when I update? =
+No. The new options are off in shops that already use the plugin. Turn them on in **WooCommerce > Settings > Variation swatches**. One thing does change: a value without a color or picture now shows its name instead of an empty square.
 
-= How can i contribute? Is there a github repository? =
-If you are interested in contributing - head over to the [Variation Swatches for WooCommerce – Color & Image Swatches](https://github.com/algoritmika/color-or-image-variation-swatches-for-woocommerce) github repository to find out how you can pitch in.
+= Does it work with attributes that I add on the product itself? =
+Yes. Turn on "Other dropdowns" and they show as labels.
 
-= Is there a Pro version? =
-Yes, it's located [here](https://wpfactory.com/item/color-or-image-variation-swatches-for-woocommerce/)
+= Does it work with block themes? =
+Yes, with the classic product form and with the "Add to Cart + Options" block. For the block, turn on "New product form".
 
-= What can I do in the Pro version? =
-* Display only the possible term combinations, so your visitors don't have to guess the right ones
-* Display your attributes on frontend using Select2, an enhanced version of the select element. It's great if you have a lot of variations
-* Add attribute images of a variable product on its own gallery. So the user can zoom.
-
-= Can I see what the Pro version is capable of? =
-* After installing the free version of this plugin, you can see the Pro version features in **WooCommerce > settings > Variation Swatches > Pro version**
+= Can I use the free and the Pro version together? =
+You only need Pro. When both are active, the free version stays idle.
 
 == Installation ==
 
 1. Upload the entire 'color-or-image-variation-swatches-for-woocommerce' folder to the '/wp-content/plugins/' directory.
 2. Activate the plugin through the 'Plugins' menu in WordPress.
-3. Start by visiting plugin settings at WooCommerce > Settings > Ajax Product Search.
+3. Start by visiting plugin settings at WooCommerce > Settings > Variation swatches.
 
 == Screenshots ==
 
