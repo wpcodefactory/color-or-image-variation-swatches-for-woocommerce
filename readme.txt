@@ -1,9 +1,9 @@
-=== Variation Swatches for WooCommerce – Color & Image Swatches ===
+=== Variation Swatches for WooCommerce: Color, Image & Label Swatches ===
 Contributors: wpcodefactory, omardabbas, karzin, anbinder, kousikmukherjeeli
 Tags: woocommerce,variation,swatches,color,image
 Requires at least: 4.4
-Tested up to: 7.1
-Stable tag: 1.2.4
+Tested up to: 7.2
+Stable tag: 2.0.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -68,6 +68,21 @@ You only need Pro. When both are active, the free version stays idle.
 5. Use the new type attributes (color, label and image) at your disposal
 
 == Changelog ==
+
+= 2.0.0 - 24/12/2026 =
+* Fix - Attributes no longer disappear from a product after "Save attributes" and "Update".
+* Fix - Changing an attribute through the WooCommerce REST API no longer turns its type into a dropdown.
+* Fix - Swatches work for attributes with names in Cyrillic, Greek and other alphabets.
+* Fix - A value without a color or picture shows its name, not an empty square.
+* Fix - Quick view popups show swatches when "Scripts Only on Product Page" is off.
+* Fix - No PHP error when the free version is activated while Pro is active.
+* New - Shape, size, full colors, tooltip and chosen name.
+* New - Other dropdowns as labels, also for attributes added on the product itself.
+* New - Colors and pictures in the "Add to Cart + Options" block.
+* Improved - Swatches work with the keyboard and with screen readers.
+* Improved - Clearer settings page, and faster attribute value lists on products with many values.
+* WC tested up to: 11.4.
+* Tested up to: 7.2.
 
 = 1.2.4 - 23/11/2026 =
 * WC tested up to: 11.3.
