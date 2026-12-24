@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-23T21:23:39+00:00\n"
+"POT-Creation-Date: 2026-12-24T11:41:05+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: color-or-image-variation-swatches-for-woocommerce\n"
@@ -215,59 +215,73 @@ msgstr ""
 msgid "Variation swatches"
 msgstr ""
 
-#: classes/admin/class-alg-wc-civs-settings.php:91
+#. translators: %s: Version number.
+#: classes/admin/class-alg-wc-civs-settings.php:72
+#, php-format
+msgid "Version %s"
+msgstr ""
+
+#: classes/admin/class-alg-wc-civs-settings.php:77
+msgid "Documentation"
+msgstr ""
+
+#: classes/admin/class-alg-wc-civs-settings.php:78
+msgid "Support"
+msgstr ""
+
+#: classes/admin/class-alg-wc-civs-settings.php:127
 msgid "How to start"
 msgstr ""
 
-#: classes/admin/class-alg-wc-civs-settings.php:93
+#: classes/admin/class-alg-wc-civs-settings.php:129
 msgid "Go to Products > Attributes and edit an attribute, for example Color."
 msgstr ""
 
-#: classes/admin/class-alg-wc-civs-settings.php:94
+#: classes/admin/class-alg-wc-civs-settings.php:130
 msgid "Set its type to Color, Image or Label, and save."
 msgstr ""
 
-#: classes/admin/class-alg-wc-civs-settings.php:95
+#: classes/admin/class-alg-wc-civs-settings.php:131
 msgid "Open \"Configure terms\" and choose a color, picture or label for each value."
 msgstr ""
 
-#: classes/admin/class-alg-wc-civs-settings.php:97
+#: classes/admin/class-alg-wc-civs-settings.php:133
 msgid "Open attributes"
 msgstr ""
 
-#: classes/admin/class-alg-wc-civs-settings.php:144
+#: classes/admin/class-alg-wc-civs-settings.php:180
 msgid "Swatches on the shop page"
 msgstr ""
 
-#: classes/admin/class-alg-wc-civs-settings.php:145
+#: classes/admin/class-alg-wc-civs-settings.php:181
 msgid "Pictures of your variations as swatches"
 msgstr ""
 
-#: classes/admin/class-alg-wc-civs-settings.php:146
+#: classes/admin/class-alg-wc-civs-settings.php:182
 msgid "Two colors in one swatch"
 msgstr ""
 
-#: classes/admin/class-alg-wc-civs-settings.php:147
+#: classes/admin/class-alg-wc-civs-settings.php:183
 msgid "Cross out or hide unavailable values"
 msgstr ""
 
-#: classes/admin/class-alg-wc-civs-settings.php:148
+#: classes/admin/class-alg-wc-civs-settings.php:184
 msgid "Attribute pictures in the product gallery"
 msgstr ""
 
-#: classes/admin/class-alg-wc-civs-settings.php:149
+#: classes/admin/class-alg-wc-civs-settings.php:185
 msgid "A searchable dropdown for long lists"
 msgstr ""
 
-#: classes/admin/class-alg-wc-civs-settings.php:152
+#: classes/admin/class-alg-wc-civs-settings.php:188
 msgid "Do more with Pro"
 msgstr ""
 
-#: classes/admin/class-alg-wc-civs-settings.php:154
+#: classes/admin/class-alg-wc-civs-settings.php:190
 msgid "Get the Pro version"
 msgstr ""
 
-#: classes/admin/class-alg-wc-civs-settings.php:172
+#: classes/admin/class-alg-wc-civs-settings.php:208
 msgid "Pro"
 msgstr ""
 

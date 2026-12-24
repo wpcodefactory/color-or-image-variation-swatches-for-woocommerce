@@ -17,6 +17,83 @@
 	padding-top: 12px;
 }
 
+/* Header bar. The side padding is set here too, so that the bar always reaches the edges. */
+body.woocommerce_page_wc-settings #mainform {
+	padding-right: 30px;
+	padding-left: 30px;
+}
+
+body.woocommerce_page_wc-settings #mainform > nav.nav-tab-wrapper {
+	margin-bottom: 0;
+}
+
+.alg-wc-civs-header {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	margin: 0 -30px;
+	padding: 14px 22px;
+	border-bottom: 1px solid #e0e0e0;
+	background: #fff;
+}
+
+.alg-wc-civs-header img {
+	flex: none;
+	width: 40px;
+	height: 40px;
+}
+
+.alg-wc-civs-header__name {
+	flex: 1;
+	min-width: 0;
+}
+
+.alg-wc-civs-header__name h1 {
+	display: block;
+	margin: 0;
+	padding: 0;
+	color: #1d2327;
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.4;
+	text-decoration: none;
+}
+
+.alg-wc-civs-header__name span {
+	display: block;
+	color: #646970;
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+.alg-wc-civs-header__links {
+	display: flex;
+	flex: none;
+	gap: 20px;
+}
+
+.alg-wc-civs-header__links a {
+	text-decoration: none;
+}
+
+.alg-wc-civs-header__links a:hover {
+	text-decoration: underline;
+}
+
+@media screen and (max-width: 782px) {
+
+	.alg-wc-civs-header {
+		flex-wrap: wrap;
+		padding: 12px 22px;
+	}
+
+	.alg-wc-civs-header__links {
+		box-sizing: border-box;
+		flex-basis: 100%;
+		padding-inline-start: 54px;
+	}
+}
+
 /* Cards. */
 .alg-wc-civs-card {
 	box-sizing: border-box;

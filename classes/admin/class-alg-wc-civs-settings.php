@@ -47,6 +47,42 @@ if ( ! class_exists( 'Alg_WC_CIVS_Settings' ) ) :
 		}
 
 		/**
+		 * Outputs the header bar. WooCommerce prints the section links of a tab here, this tab has only one section.
+		 *
+		 * @version 2.0.0
+		 * @since   2.0.0
+		 */
+		function output_sections() {
+			// The Pro version shows its own name and version.
+			$plugin = get_file_data(
+				apply_filters( 'alg_wc_civs_header_file', ALG_WC_CIVS_FILE_PATH ),
+				array(
+					'name'    => 'Plugin Name',
+					'version' => 'Version',
+				)
+			);
+			?>
+			<div class="alg-wc-civs-header">
+				<img src="<?php echo esc_url( ALG_WC_CIVS_URL . 'assets/images/icon.png' ); ?>" alt="" width="40" height="40">
+				<div class="alg-wc-civs-header__name">
+					<h1><?php echo esc_html( $plugin['name'] ); ?></h1>
+					<span>
+						<?php
+						/* translators: %s: Version number. */
+						echo esc_html( sprintf( __( 'Version %s', 'color-or-image-variation-swatches-for-woocommerce' ), $plugin['version'] ) );
+						?>
+					</span>
+				</div>
+				<div class="alg-wc-civs-header__links">
+					<a href="https://wpfactory.com/docs/variation-swatches-color-image/" target="_blank"><?php esc_html_e( 'Documentation', 'color-or-image-variation-swatches-for-woocommerce' ); ?></a>
+					<a href="https://wpfactory.com/contact-us/" target="_blank"><?php esc_html_e( 'Support', 'color-or-image-variation-swatches-for-woocommerce' ); ?></a>
+				</div>
+			</div>
+			<hr class="wp-header-end">
+			<?php
+		}
+
+		/**
 		 * Outputs the settings, each section as a card. The settings themselves are not changed.
 		 *
 		 * @version 2.0.0
