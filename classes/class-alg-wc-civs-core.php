@@ -188,6 +188,9 @@ if ( ! class_exists( 'Alg_WC_CIVS_Core' ) ) {
 			// Creates settings tabs
 			add_filter( 'woocommerce_get_settings_pages', array( $this, 'add_woocommerce_settings_tab' ) );
 
+			// Settings are under the WPFactory menu, at the same address
+			$this->move_wc_settings_tab_to_wpfactory_menu();
+
 			// Creates action links on plugins page
 			add_filter( 'plugin_action_links_' . ALG_WC_CIVS_BASENAME, array( $this, 'action_links' ) );
 
@@ -226,10 +229,9 @@ if ( ! class_exists( 'Alg_WC_CIVS_Core' ) ) {
 					array(
 						'wc_settings_tab_id' => 'alg_wc_civs',
 						'menu_title'         => __( 'Variation Swatches', 'color-or-image-variation-swatches-for-woocommerce' ),
-						'page_title'         => __( 'Variation Swatches for WooCommerce – Color & Image Swatches', 'color-or-image-variation-swatches-for-woocommerce' ),
 						'plugin_icon'        => array(
-							'get_url_method'    => 'wporg_plugins_api',
-							'wporg_plugin_slug' => 'color-or-image-variation-swatches-for-woocommerce',
+							'get_url_method' => 'manual',
+							'url'            => ALG_WC_CIVS_URL . 'assets/images/icon.png',
 						),
 					)
 				);

@@ -18,13 +18,19 @@
 }
 
 /* Header bar. The side padding is set here too, so that the bar always reaches the edges. */
-body.woocommerce_page_wc-settings #mainform {
+body.woocommerce_page_wc-settings form#mainform {
+	padding-top: 0;
 	padding-right: 30px;
 	padding-left: 30px;
 }
 
 body.woocommerce_page_wc-settings #mainform > nav.nav-tab-wrapper {
 	margin-bottom: 0;
+}
+
+/* The title of the shared WPFactory menu. The bar replaces it. */
+.wpfam-woocommerce-layout__header {
+	display: none;
 }
 
 .alg-wc-civs-header {

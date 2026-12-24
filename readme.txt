@@ -42,7 +42,7 @@ Shoppers see your variations as colors, pictures and labels, not as dropdown lis
 == Frequently Asked Questions ==
 
 = Will the look of my shop change when I update? =
-No. The new options are off in shops that already use the plugin. Turn them on in **WooCommerce > Settings > Variation swatches**. One thing does change: a value without a color or picture now shows its name instead of an empty square.
+No. The new options are off in shops that already use the plugin. Turn them on in **WPFactory > Variation Swatches**. One thing does change: a value without a color or picture now shows its name instead of an empty square.
 
 = Does it work with attributes that I add on the product itself? =
 Yes. Turn on "Other dropdowns" and they show as labels.
@@ -57,7 +57,7 @@ You only need Pro. When both are active, the free version stays idle.
 
 1. Upload the entire 'color-or-image-variation-swatches-for-woocommerce' folder to the '/wp-content/plugins/' directory.
 2. Activate the plugin through the 'Plugins' menu in WordPress.
-3. Start by visiting plugin settings at WooCommerce > Settings > Variation swatches.
+3. Start by visiting plugin settings at WPFactory > Variation Swatches.
 
 == Screenshots ==
 
